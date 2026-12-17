@@ -17,6 +17,7 @@ import dev.hermeskotlin.core.auth.NativeTokens
 import dev.hermeskotlin.core.auth.PersistentCookiesStorage
 import dev.hermeskotlin.core.auth.WebCookieJar
 import dev.hermeskotlin.core.gateway.AccessTokens
+import dev.hermeskotlin.core.gateway.ProxyLogins
 import dev.hermeskotlin.core.network.createHttpClient
 import dev.hermeskotlin.core.storage.InMemoryKeyValueStore
 import dev.hermeskotlin.designsystem.HermesTheme
@@ -100,7 +101,7 @@ class PluginLinkTest {
         val tokens = NativeTokens(store)
         val client = createHttpClient(MockEngine { respond("{}") }, cookies)
         startKoin {
-            modules(module { single { WebCookieJar(cookies, AccessTokens(store), tokens, AuthApi(client, cookies, tokens)) } })
+            modules(module { single { WebCookieJar(cookies, AccessTokens(store), tokens, AuthApi(client, cookies, tokens), ProxyLogins(store)) } })
         }
         compose.setContent {
             HermesTheme(ColorScheme.Light) {
