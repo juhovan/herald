@@ -111,9 +111,9 @@ class WebCookieJarTest {
         val login = ProxyLogin("juho", "secret")
         proxyLogins.set("hermes.example.ts.net", login)
 
-        assertEquals(login, jar().sessionFor(page).proxyLogin)
-        assertNull(jar().sessionFor("http://hermes.example.ts.net/example-board").proxyLogin)
-        assertNull(jar().sessionFor("https://other.ts.net/example-board").proxyLogin)
+        assertEquals(login, jar().sessionFor(page, gateway).proxyLogin)
+        assertNull(jar().sessionFor("http://hermes.example.ts.net/example-board", gateway).proxyLogin)
+        assertNull(jar().sessionFor("https://other.ts.net/example-board", gateway).proxyLogin)
     }
 
     @Test
